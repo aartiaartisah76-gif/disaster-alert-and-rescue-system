@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>Submitted Disaster Alerts</h2>
+
+<table border="1" cellpadding="8" width="90%" style="margin:auto;">
+<thead>
+<tr style="background:red; color:white;">
+    <th>Name</th>
+    <th>Phone</th>
+    <th>Type</th>
+    <th>Location</th>
+    <th>Description</th>
+    <th>Status</th>
+</tr>
+</thead>
+<tbody id="alertTableBody"></tbody>
+</table>
+
+<script>
+window.onload = function() {
+    let alerts = JSON.parse(localStorage.getItem("alerts") || "[]");
+    let body = document.getElementById("alertTableBody");
+
+    alerts.forEach(a => {
+        body.innerHTML += `
+        <tr>
+            <td>${a.name}</td>
+            <td>${a.phone}</td>
+            <td>${a.type}</td>
+            <td>${a.location}</td>
+            <td>${a.desc}</td>
+            <td>${a.status}</td>
+        </tr>`;
+    });
+};
+</script>
+
+</body>
+</html>
